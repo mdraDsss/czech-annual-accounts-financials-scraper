@@ -1,29 +1,6 @@
 {
   "actorSpecification": 1,
-  "fields": {
-    "type": "object",
-    "properties": {
-      "ico": { "type": "string" },
-      "companyName": { "type": "string" },
-      "dic": { "type": ["string", "null"] },
-      "legalFormCode": { "type": ["string", "null"] },
-      "nacePrimary": { "type": ["string", "null"] },
-      "fiscalYear": { "type": ["integer", "null"] },
-      "filingDate": { "type": ["string", "null"] },
-      "currency": { "type": "string" },
-      "reportedUnit": { "type": "string" },
-      "parseStatus": { "type": "string" },
-      "netTurnover": { "type": ["number", "null"] },
-      "operatingProfit": { "type": ["number", "null"] },
-      "netProfit": { "type": ["number", "null"] },
-      "totalAssets": { "type": ["number", "null"] },
-      "equity": { "type": ["number", "null"] },
-      "totalLiabilities": { "type": ["number", "null"] },
-      "financialHealthScore": { "type": ["integer", "null"] },
-      "financialHealthGrade": { "type": ["string", "null"] },
-      "pdfUrl": { "type": ["string", "null"] }
-    }
-  },
+  "fields": {},
   "views": {
     "overview": {
       "title": "Financials Overview",
