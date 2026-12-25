@@ -1,0 +1,91 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "ico": { "type": "string" },
+      "companyName": { "type": "string" },
+      "dic": { "type": ["string", "null"] },
+      "legalFormCode": { "type": ["string", "null"] },
+      "nacePrimary": { "type": ["string", "null"] },
+      "fiscalYear": { "type": ["integer", "null"] },
+      "filingDate": { "type": ["string", "null"] },
+      "currency": { "type": "string" },
+      "reportedUnit": { "type": "string" },
+      "parseStatus": { "type": "string" },
+      "netTurnover": { "type": ["number", "null"] },
+      "operatingProfit": { "type": ["number", "null"] },
+      "netProfit": { "type": ["number", "null"] },
+      "totalAssets": { "type": ["number", "null"] },
+      "equity": { "type": ["number", "null"] },
+      "totalLiabilities": { "type": ["number", "null"] },
+      "financialHealthScore": { "type": ["integer", "null"] },
+      "financialHealthGrade": { "type": ["string", "null"] },
+      "pdfUrl": { "type": ["string", "null"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Financials Overview",
+      "transformation": {
+        "fields": [
+          "ico",
+          "companyName",
+          "fiscalYear",
+          "parseStatus",
+          "netTurnover",
+          "operatingProfit",
+          "netProfit",
+          "totalAssets",
+          "equity",
+          "financialHealthScore",
+          "financialHealthGrade"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ico": { "label": "ICO", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "fiscalYear": { "label": "Fiscal Year", "format": "number" },
+          "parseStatus": { "label": "Parse Status", "format": "text" },
+          "netTurnover": { "label": "Revenue (CZK)", "format": "number" },
+          "operatingProfit": { "label": "Operating Profit", "format": "number" },
+          "netProfit": { "label": "Net Profit", "format": "number" },
+          "totalAssets": { "label": "Total Assets", "format": "number" },
+          "equity": { "label": "Equity", "format": "number" },
+          "financialHealthScore": { "label": "Health Score", "format": "number" },
+          "financialHealthGrade": { "label": "Grade", "format": "text" }
+        }
+      }
+    },
+    "firmographics": {
+      "title": "ARES Firmographics & Source Links",
+      "transformation": {
+        "fields": [
+          "ico",
+          "companyName",
+          "dic",
+          "nacePrimary",
+          "legalFormCode",
+          "filingDate",
+          "reportedUnit",
+          "pdfUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ico": { "label": "ICO", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "dic": { "label": "VAT / DIC", "format": "text" },
+          "nacePrimary": { "label": "Primary NACE", "format": "text" },
+          "legalFormCode": { "label": "Legal Form", "format": "text" },
+          "filingDate": { "label": "Filing Date", "format": "text" },
+          "reportedUnit": { "label": "Source Unit", "format": "text" },
+          "pdfUrl": { "label": "Official PDF", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,1 +1,19 @@
-
+{
+  "actorSpecification": 1,
+  "name": "czech-annual-accounts-financials-scraper",
+  "title": "Czech Annual Accounts & ARES Financials Scraper",
+  "description": "Extract Czech company financial statements (Rozvaha balance sheet & P&L) from official Justice.cz Sbirka listin PDFs with ARES firmographics, ratios, and health scores. Search by ICO or company name.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "readme": "../README.md",
+  "seoTitle": "Czech Annual Accounts & ARES Financials Scraper",
+  "seoDescription": "Extract Czech company financial statements (balance sheet, P&L, YoY ratios) from Justice.cz Sbirka listin & ARES by ICO or name. Pure HTTP, no API key."
+}

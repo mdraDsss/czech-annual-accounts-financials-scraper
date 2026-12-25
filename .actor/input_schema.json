@@ -1,0 +1,87 @@
+{
+  "title": "Czech Annual Accounts & ARES Financials Scraper Input",
+  "description": "Look up Czech companies by 8-digit ICO numbers or company names via official ARES and Justice.cz Sbirka listin registers to extract structured annual financial statements, firmographics, and computed financial health ratios.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companyIds": {
+      "title": "Czech ICO Numbers",
+      "type": "array",
+      "description": "List of 8-digit Czech company identification numbers (ICO), such as 26502275 (JetBrains s.r.o.) or 27082440 (Alza.cz a.s.). Leading zeros are preserved automatically.",
+      "editor": "stringList",
+      "prefill": [
+        "26502275"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "companyNames": {
+      "title": "Czech Company Names (ARES Search)",
+      "type": "array",
+      "description": "Optional list of Czech company names to resolve automatically through the official ARES business register (for example: JetBrains, Alza.cz, Skoda Auto). Can be combined with ICO numbers.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxCompaniesPerName": {
+      "title": "Max Matches Per Company Name",
+      "type": "integer",
+      "description": "Maximum number of matching companies to resolve from ARES for each entry in companyNames.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "yearsPerCompany": {
+      "title": "Fiscal Years Per Company",
+      "type": "integer",
+      "description": "Number of most recent annual accounts filings (ucetni zaverka) to extract per company from Justice.cz Sbirka listin.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "convertUnitsToCzk": {
+      "title": "Normalize Figures to Whole CZK",
+      "type": "boolean",
+      "description": "When enabled, statements filed in thousands of CZK (v tis. Kc) are automatically multiplied by 1,000 so all financial fields are expressed in whole CZK.",
+      "default": true
+    },
+    "maxPdfSizeMb": {
+      "title": "Max PDF Download Size (MB)",
+      "type": "integer",
+      "description": "Skip downloading oversized annual report PDFs larger than this limit to keep runs fast and low-cost. Oversized filings still return ARES firmographics and the direct official PDF URL.",
+      "default": 25,
+      "minimum": 5,
+      "maximum": 100
+    },
+    "includeOnlyParsed": {
+      "title": "Emit Only Parsed Financial Statements",
+      "type": "boolean",
+      "description": "When enabled, scanned-image PDFs or oversized filings that cannot be parsed into structured numbers are skipped from the dataset instead of emitting link-only rows.",
+      "default": false
+    },
+    "onlyNew": {
+      "title": "Only New Filings (Incremental Monitor)",
+      "type": "boolean",
+      "description": "Track previously delivered (ICO + documentId) keys in persistent Key-Value Store state so scheduled runs emit only newly published annual accounts.",
+      "default": false
+    },
+    "stateKey": {
+      "title": "Incremental Monitor State Key",
+      "type": "string",
+      "description": "Optional Key-Value Store record name used when onlyNew is enabled. Change this value to maintain separate monitoring pipelines.",
+      "default": "CZECH_ACCOUNTS_SEEN_KEYS"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Number of companies to process concurrently. Keep between 1 and 4 to respect Justice.cz and ARES rate limits.",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 5
+    }
+  }
+}

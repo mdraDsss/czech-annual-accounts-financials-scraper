@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Czech Annual Accounts & ARES Financials Output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Financial Statements Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
